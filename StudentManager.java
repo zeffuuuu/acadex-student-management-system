@@ -52,3 +52,13 @@ public class StudentManager {
         return details.toString();
     }
 }
+    // Search student by ID
+    public Student findStudent(String id) {
+
+       for (Student s : students) {
+           if (s.getStudentId().equalsIgnoreCase(id)) {
+              return s;
+        }
+    }
+   return null;
+}
