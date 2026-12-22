@@ -51,7 +51,7 @@ public class StudentManager {
         }
         return details.toString();
     }
-}
+    
     // Search student by ID
     public Student findStudent(String id) {
 
@@ -61,4 +61,9 @@ public class StudentManager {
         }
     }
    return null;
+}
+   // Check duplicate student ID
+   public boolean isDuplicateID(String id) {
+
+    return findStudent(id) != null;
 }
