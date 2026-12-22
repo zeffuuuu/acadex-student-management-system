@@ -1,9 +1,13 @@
 import java.awt.*;
 import javax.swing.*;
+import java.awt.event.*;
 
 public class StudentGUI {
 
     public static void main(String[] args) {
+
+        // Backend integration
+        StudentManager manager = new StudentManager();
 
         // Main window
         JFrame frame = new JFrame("ACADEX");
@@ -76,6 +80,89 @@ public class StudentGUI {
         panel.add(add);
         panel.add(clear);
         panel.add(exit);
+
+        // Event Handling
+        // Student ActionListener
+        add.addActionListener(new ActionListener() {
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        try {
+            String id = txtID.getText().trim();
+            String name = txtName.getText().trim();
+            String course = txtCourse.getText().trim();
+            String selectedType = type.getSelectedItem().toString();
+
+            if (id.isEmpty() || name.isEmpty() ||
+                course.isEmpty() || txtAge.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(frame,
+                    "Please fill in all fields.");
+                return;
+            }
+
+            int age = Integer.parseInt(txtAge.getText().trim());
+
+            if (age <= 0) {
+                JOptionPane.showMessageDialog(frame,
+                    "Invalid age.");
+                return;
+            }
+
+            if (manager.isDuplicateID(id)) {
+                JOptionPane.showMessageDialog(frame,
+                    "Student ID already exists.");
+                return;
+            }
+
+            Student student;
+
+            if (selectedType.equals("Degree")) {
+                student = new DegreeStudent(
+                    name, id, age, course, 1, 0.0, 0, "Not specified"
+                );
+            } else {
+                student = new DiplomaStudent(
+                    name, id, age, course, 1, 0.0, 0, "Not specified"
+                );
+            }
+
+            manager.addStudent(student);
+
+            JOptionPane.showMessageDialog(frame,
+                "Student added successfully!\n\n"
+                + student.getDetails());
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(frame,
+                "Please enter a valid age.");
+        }
+    }
+});
+        // Clear ActionListener
+        clear.addActionListener(new ActionListener() {
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        txtID.setText("");
+        txtName.setText("");
+        txtAge.setText("");
+        txtCourse.setText("");
+        type.setSelectedIndex(0);
+    }
+});
+
+        // Exit ActionListener
+        exit.addActionListener(new ActionListener() {
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        System.exit(0);
+    }
+});
 
         // Window settings
         frame.add(header, BorderLayout.NORTH);
