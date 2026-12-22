@@ -66,4 +66,5 @@ public class StudentManager {
    public boolean isDuplicateID(String id) {
 
     return findStudent(id) != null;
+   }
 }
