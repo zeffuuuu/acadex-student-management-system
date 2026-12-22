@@ -25,11 +25,11 @@ public class DegreeStudent extends Student {
         this.degreeType = degreeType;
     }
 
-    // Polymorphism: Method overriding
+    // Polymorphism: method overriding
     @Override
-    public void displayInfo() {
-        super.displayInfo();
-        System.out.println("Level: Degree");
-        System.out.println("Degree Type: " + degreeType);
+    public String getDetails() {
+        return super.getDetails()
+                + "\nLevel: Degree"
+                + "\nDegree Type: " + degreeType;
     }
 }

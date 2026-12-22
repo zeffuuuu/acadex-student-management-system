@@ -42,4 +42,13 @@ public class StudentManager {
     public int getStudentCount() {
         return students.size();
     }
+
+    // Runtime polymorphism: each object supplies its own getDetails()
+    public String getAllDetails() {
+        StringBuilder details = new StringBuilder();
+        for (Student s : students) {
+            details.append(s.getDetails()).append("\n\n");
+        }
+        return details.toString();
+    }
 }

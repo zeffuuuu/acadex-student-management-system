@@ -81,14 +81,18 @@ public class Student{
         this.attendance = attendance;
     }
 
-    // Method to be overridden by derived classes
+    // Overridden by the derived classes
+    public String getDetails() {
+        return "Name: " + name
+                + "\nStudent ID: " + studentId
+                + "\nAge: " + age
+                + "\nCourse: " + course
+                + "\nSemester: " + semester
+                + "\nCGPA: " + cgpa
+                + "\nAttendance: " + attendance + "%";
+    }
+
     public void displayInfo() {
-        System.out.println("Name: " + name);
-        System.out.println("Student ID: " + studentId);
-        System.out.println("Age: " + age);
-        System.out.println("Course: " + course);
-        System.out.println("Semester: " + semester);
-        System.out.println("CGPA: " + cgpa);
-        System.out.println("Attendance: " + attendance + "%");
+        System.out.println(getDetails());
     }
 }
