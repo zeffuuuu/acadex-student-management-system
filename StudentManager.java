@@ -52,8 +52,3 @@ public class StudentManager {
         return details.toString();
     }
 }
-
-    // connection GUI
-    displayButton.addActionListener(e -> {
-        outputArea.setText(manager.getAllDetails());
-            });
